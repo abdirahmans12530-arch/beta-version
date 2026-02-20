@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Beta Game</title>
+<style>
+html, body {
+  margin:0;
+  padding:0;
+  font-family:sans-serif;
+  height:100%;
+  width:100%;
+  background:#222;
+  color:white;
+  overflow:hidden;
+  touch-action: manipulation;
+}
+
+#roundText, #timer, #message, #pointsText {
+  text-align:center;
+  font-size:18px;
+  margin:5px;
+}
+
+.player-zone {
+  position:absolute;
+  width:50%;
+  height:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  color:white;
+  user-select:none;
+  border-radius:0;
+  transition: transform 0.2s;
+}
+
+#zoneRed { background:#FF4444; top:0; left:0; }
+#zoneBlue { background:#4488FF; top:0; right:0; }
+#zoneGreen { background:#44FF44; color:black; bottom:0; left:0; }
+#zoneYellow { background:#FFFF44; color:black; bottom:0; right:0; }
+
+.progress-bar {
+  position:absolute;
+  bottom:5px;
+  left:5px;
+  right:5px;
+  height:12px;
+  background:#555;
+  border-radius:5px;
+}
+.progress-fill {
+  height:100%;
+  border-radius:5px;
+  background:white;
+  width:100%;
+  transition: width 0.3s, background 0.3s;
+}
+
+#puzzleText {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  text-align:center;
+  font-size:18px;
+  min-height:50px;
+}
+#message {
+  position:absolute;
+  top:45%;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:16px;
+  color:#FFD700;
+  font-weight:bold;
+  min-height:20px;
+}
+#timer, #roundText, #pointsText {
+  position:absolute;
+  width:100%;
+}
+#roundText { top:5px; }
+#timer { top:25px; }
+#pointsText { top:45px; text-align:center; }
+
+button {
+  position:absolute;
+  bottom:10px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:10px 15px;
+  font-size:16px;
+  cursor:pointer;
+  border:none;
+  border-radius:5px;
+  background:#AA00FF;
+  color:white;
+}
+
+@media screen and (max-width: 600px){
+  .player-zone { font-size:16px; }
+  #puzzleText { font-size:16px; }
+  button { font-size:14px; padding:8px 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Player Zones -->
+<div id="zoneRed" class="player-zone">Red
+  <div class="progress-bar"><div id="barRed" class="progress-fill"></div></div>
+</div>
+<div id="zoneBlue" class="player-zone">Blue
+  <div class="progress-bar"><div id="barBlue" class="progress-fill"></div></div>
+</div>
+<div id="zoneGreen" class="player-zone">Green
+  <div class="progress-bar"><div id="barGreen" class="progress-fill"></div></div>
+</div>
+<div id="zoneYellow" class="player-zone">Yellow
+  <div class="progress-bar"><div id="barYellow" class="progress-fill"></div></div>
+</div>
+
+<!-- Info Panels -->
+<div id="roundText"></div>
+<div id="timer"></div>
+<div id="pointsText"></div>
+<div id="puzzleText"></div>
+<div id="message"></div>
+
+<!-- Start Button -->
+<button id="startRoundBtn">Start Game</button>
+
+<!-- Link to Game Logic -->
+<script src="game.js"></script>
+</body>
+</html>
